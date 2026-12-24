@@ -1,0 +1,71 @@
+{
+  "A": {
+    "at_128_mean_pct": {
+      "old_any": 0.50456,
+      "old_numbers": 38.45825,
+      "old_four": 77.8951,
+      "new_any": 92.11019,
+      "old_city": 98.2605,
+      "number_outside": 59.96297
+    },
+    "new_at_least_90": 21,
+    "old_four_above_85": 14,
+    "pattern": 13,
+    "pattern_95_ci_pct": [
+      32.82,
+      74.45
+    ],
+    "pattern_with_zero": 12,
+    "of_these_numbers_above_85": 1,
+    "pattern_at_all_three_late_checkpoints": 11,
+    "sensitivity": {
+      "75": 15,
+      "80": 15,
+      "85": 13,
+      "90": 9
+    }
+  },
+  "B": {
+    "at_128_mean_pct": {
+      "old_any": 0.0,
+      "old_numbers": 0.3479,
+      "old_four": 25.8138,
+      "new_any": 95.33895,
+      "old_city": 100.0,
+      "number_outside": 98.80168
+    },
+    "new_at_least_90": 22,
+    "old_four_above_85": 0,
+    "pattern": 0,
+    "pattern_95_ci_pct": [
+      0.0,
+      14.25
+    ],
+    "pattern_with_zero": 0,
+    "of_these_numbers_above_85": 0,
+    "pattern_at_all_three_late_checkpoints": 0,
+    "sensitivity": {
+      "75": 0,
+      "80": 0,
+      "85": 0,
+      "90": 0
+    }
+  },
+  "late": {
+    "checkpoints": [
+      96,
+      112,
+      128
+    ],
+    "mean_four_pct": {
+      "A": 77.3702,
+      "B": 26.08846
+    },
+    "difference_pp": 51.28174,
+    "paired_t_95_ci_pp": [
+      41.41537,
+      61.1481
+    ],
+    "pairs_favoring_A": 23
+  }
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.pytest_cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.env
+.env*
+runs/
+scratch/

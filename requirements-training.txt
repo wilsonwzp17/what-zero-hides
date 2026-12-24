@@ -1,0 +1,6 @@
+# Original training environment. The offline recount uses only the Python standard library.
+numpy==1.26.4
+torch==2.13.0
+transformers==5.16.1
+tokenizers==0.23.1
+safetensors==0.8.0
