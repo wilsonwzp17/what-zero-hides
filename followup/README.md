@@ -2,9 +2,9 @@
 
 In run 116A the model gave the wrong answer to every forward question at the end of training. Its scores still put the correct assignment first on **500 of 512 tables**. Just 32 updates earlier, the count was **53**.
 
-![The forward matching result fell from 494 to 53 tables and returned to 500. The reverse task stayed strong.](../figures/readout.png?raw=true)
+![The forward matching result fell from 494 to 53 tables and returned to 500. The reverse task stayed strong.](https://raw.githubusercontent.com/wilsonwzp17/what-zero-hides/c5f0360c85b5a053e0915ce83d1d3a26bcebd53d/figures/readout.png)
 
-On the right, each row holds the hidden vectors fixed. The three columns use output layers from different checkpoints. The outlined cells are the original models. Swapping these layers changed some individual answers but left every table's pass or fail status unchanged in 116A.
+On the right, each row holds the hidden vectors fixed. The three columns use output layers from different checkpoints. The outlined cells are the original models. Swapping these layers changed some individual answers but left every table's pass or fail status unchanged in 116A. [Vector figure](../figures/readout.svg)
 
 I picked 116A from the [original study](../STUDY.md) because of the dip. Would it happen on new dates? And how often would it happen in new runs?
 
@@ -15,7 +15,7 @@ I counted tables where the model got all four reverse questions right at every c
 | Selected run 116A, new dates | 468 | 401 |
 | 24 new orders combined | 8,757 | 107 |
 
-Just two new orders, 206A and 218A, accounted for all 107 cases. Nine never missed a single table under matching at any checkpoint. [Counts by run](results/endpoint.csv) · [Offline viewer](explore.zip?raw=true)
+Just two new orders, 206A and 218A, accounted for all 107 cases. Nine never missed a single table under matching at any checkpoint. [Counts by run](results/endpoint.csv) · [Offline viewer](https://raw.githubusercontent.com/wilsonwzp17/what-zero-hides/c5f0360c85b5a053e0915ce83d1d3a26bcebd53d/followup/explore.zip)
 
 Across the 24 new orders, swapping the output layer changed only 9 of 73,728 table decisions. Repeating just the final multiplication in double precision gave four changes. The [swapped weights](METHODS.md#changing-the-output-layer) moved very little in the directions that affect matching.
 
@@ -36,9 +36,9 @@ The [original comparison](../STUDY.md) repeated on new orders and dates. At the 
 
 C missed the requirement of 20 successful runs. That triggered a separate comparison on 24 more pairs. Both models saw the same reordered prompts. L learned the lookup. E copied the first number. Each reading appeared first exactly once per date.
 
-![Each column is one paired training order. C struggled with the first task. E learned its own task but struggled with the reverse task.](../figures/acquisition.png?raw=true)
+![Each column is one paired training order. C struggled with the first task. E learned its own task but struggled with the reverse task.](https://raw.githubusercontent.com/wilsonwzp17/what-zero-hides/c5f0360c85b5a053e0915ce83d1d3a26bcebd53d/figures/acquisition.png)
 
-All 24 L/E pairs learned their first tasks. Only seven pairs both learned the reverse task. The differences below compare training recipes. Neither control establishes how much of the earlier skill was retained.
+All 24 L/E pairs learned their first tasks. Only seven pairs both learned the reverse task. The differences below compare training recipes. Neither control establishes how much of the earlier skill was retained. [Vector figure](../figures/acquisition.svg)
 
 ## What did the scoring rule contribute?
 
@@ -56,23 +56,23 @@ An offset shared by every query for one reading adds the same amount to every as
 
 As a check, I kept the correct score in each row and shuffled the three wrong scores. This preserves whether each individual choice was correct. Over all 1,296 rearrangements per table in A, matching still scored **92.81%**, just 0.52 points below the observed result.
 
-![Matching gains before and after shuffling lie near equality. The observed minus shuffled difference averages 0.52 percentage points.](../figures/shuffling.png?raw=true)
+![Matching gains before and after shuffling lie near equality. The observed minus shuffled difference averages 0.52 percentage points.](https://raw.githubusercontent.com/wilsonwzp17/what-zero-hides/c5f0360c85b5a053e0915ce83d1d3a26bcebd53d/figures/shuffling.png)
 
-Each point is one order. The shuffle uses the labels, so it can test an explanation but cannot predict an unseen answer.
+Each point is one order. The shuffle uses the labels, so it can test an explanation but cannot predict an unseen answer. [Vector figure](../figures/shuffling.svg)
 
 ## What if the weights change during training?
 
 On a separate panel I restored the 90 numerical output rows to their values at the switch. One model got this reset only when scored. The other got it after every optimizer update.
 
-![At update 96 in order 116, restoring every step recovered 495 tables versus 55 for a one-time reset. Across 24 new orders the curves were much closer.](../figures/timing.png?raw=true)
+![At update 96 in order 116, restoring every step recovered 495 tables versus 55 for a one-time reset. Across 24 new orders the curves were much closer.](https://raw.githubusercontent.com/wilsonwzp17/what-zero-hides/c5f0360c85b5a053e0915ce83d1d3a26bcebd53d/figures/timing.png)
 
-In 116 the difference at update 96 was 440 tables. By update 128, repeated restoration trailed by four. Across 24 new orders, its average advantage was **3.32 points** with a 95% interval from **−3.59 to +10.23**. The experiment leaves the average benefit unresolved.
+In 116 the difference at update 96 was 440 tables. By update 128, repeated restoration trailed by four. Across 24 new orders, its average advantage was **3.32 points** with a 95% interval from **−3.59 to +10.23**. The experiment leaves the average benefit unresolved. [Vector figure](../figures/timing.svg)
 
 ## How much did the results vary?
 
-![Paired differences for training history, matching, restoration timing and copying. The timing interval spans zero.](../figures/contrasts.png?raw=true)
+![Paired differences for training history, matching, restoration timing and copying. The timing interval spans zero.](https://raw.githubusercontent.com/wilsonwzp17/what-zero-hides/c5f0360c85b5a053e0915ce83d1d3a26bcebd53d/figures/contrasts.png)
 
-Each dot represents one order. Diamonds and lines show means and paired t intervals. The first two comparisons use 97.5% intervals to account for two planned tests. Timing and copying were separate follow-ups, each with a 95% interval. The timing comparison weights seven visits equally. The last row counts questions because a model copying the first number can legitimately repeat it.
+Each dot represents one order. Diamonds and lines show means and paired t intervals. The first two comparisons use 97.5% intervals to account for two planned tests. Timing and copying were separate follow-ups, each with a 95% interval. The timing comparison weights seven visits equally. The last row counts questions because a model copying the first number can legitimately repeat it. [Vector figure](../figures/contrasts.svg)
 
 The A versus C gap cleared the ten-point threshold. Matching gained 10.73 points over fixed offsets in A, but its interval extends below five points, the pre-set minimum. The 45.82-point lookup advantage over copying cleared ten points. Both learning checks above matter when interpreting those gaps.
 

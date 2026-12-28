@@ -32,7 +32,7 @@ The two-sided 95% exact binomial intervals for meeting both criteria are 32.8–
 
 The second comparison averaged four-choice accuracy over those last three checkpoints. A averaged 77.4% and B averaged 26.1%. The paired gap was **51.3 points** (95% t interval 41.4–61.1). All 24 pairs counted, including runs that failed to learn a task.
 
-![Forward accuracy fell and partially recovered when the model learned the forward lookup first. Reverse training alone stayed close to 25%.](./figures/trajectory.png?raw=true)
+![Forward accuracy fell and partially recovered when the model learned the forward lookup first. Reverse training alone stayed close to 25%.](https://raw.githubusercontent.com/wilsonwzp17/what-zero-hides/c5f0360c85b5a053e0915ce83d1d3a26bcebd53d/figures/trajectory.png)
 
 Thin lines show individual runs. The colored lines are the means at each checkpoint. The dashed line marks uniform guessing among four. The labels show the last checkpoint, while the comparison above averages the last three. [Vector figure](figures/trajectory.svg)
 

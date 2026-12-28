@@ -20,9 +20,9 @@ The answer is `64`. The model said `Seattle`. Here’s what wins if we keep the 
 
 In this run, 18 was the top number on 1,798 of 2,048 questions. It never appeared in the evaluation tables. With only the four displayed readings allowed, the same run scored **93.3%**.
 
-![Runs 104A and 113A both scored zero. With 90 numbers allowed they scored 10.9% and 87.0%.](./figures/restrictions.png?raw=true)
+![Runs 104A and 113A both scored zero. With 90 numbers allowed they scored 10.9% and 87.0%.](https://raw.githubusercontent.com/wilsonwzp17/what-zero-hides/c5f0360c85b5a053e0915ce83d1d3a26bcebd53d/figures/restrictions.png)
 
-Each line is one run. Both highlighted runs scored zero without restrictions. With 90 numbers allowed, one scored 10.9% and the other 87.0%.
+Each line is one run. Both highlighted runs scored zero without restrictions. With 90 numbers allowed, one scored 10.9% and the other 87.0%. [Vector figure](figures/restrictions.svg)
 
 ## Did the first task matter?
 
@@ -36,9 +36,9 @@ I went back to one run, 116A, and tested it on new dates. Each table has four di
 
 At update 32 it won on **494 of 512 tables**. At update 96 it won on **53**. By the end it was back to **500**. The model kept answering the reverse questions well throughout that stretch.
 
-![In 116A the original task dips while the reverse task stays strong. Exchanging the final output layers leaves the three counts unchanged.](./figures/readout.png?raw=true)
+![In 116A the original task dips while the reverse task stays strong. Exchanging the final output layers leaves the three counts unchanged.](https://raw.githubusercontent.com/wilsonwzp17/what-zero-hides/c5f0360c85b5a053e0915ce83d1d3a26bcebd53d/figures/readout.png)
 
-Each row on the right uses the same hidden vectors. The outlined cells are the original models. The other cells use an output layer from a different checkpoint.
+Each row on the right uses the same hidden vectors. The outlined cells are the original models. The other cells use an output layer from a different checkpoint. [Vector figure](figures/readout.svg)
 
 I chose 116A because of its earlier behavior. The dip was unusual. In [24 new training orders](followup/README.md), nine never missed a single table under joint matching.
 
@@ -48,7 +48,7 @@ At the final checkpoint, picking the top displayed reading separately for each c
 
 ## Try it
 
-[Download the offline viewer](followup/explore.zip?raw=true) and open `explore.html` after unzipping it. Start at update 96 in 116A and switch to 32 or 128 to see the same table before and after the dip. No installation is needed.
+[Download the offline viewer](https://raw.githubusercontent.com/wilsonwzp17/what-zero-hides/c5f0360c85b5a053e0915ce83d1d3a26bcebd53d/followup/explore.zip) and open `explore.html` after unzipping it. Start at update 96 in 116A and switch to 32 or 128 to see the same table before and after the dip. No installation is needed.
 
 The first example and the original recount use only Python 3.11+. The follow-up uses NumPy and SciPy. Neither recount needs model weights.
 
