@@ -1,4 +1,5 @@
 """Check the documents and the viewer that readers get from GitHub."""
+import base64
 import csv
 import json
 import re
@@ -51,6 +52,11 @@ class Documents(unittest.TestCase):
         before, after = template.split("@@DATA@@")
         self.assertTrue(page.startswith(before) and page.endswith(after))
         data = json.loads(page[len(before):-len(after)])
+        self.assertEqual(set(data["figures"]), {p.stem for p in (ROOT / "figures").glob("*.png")})
+        for name, images in data["figures"].items():
+            for ext in ["png", "svg"]:
+                chart = ROOT / "figures" / f"{name}.{ext}"
+                self.assertEqual(base64.b64decode(images[ext], validate=True), chart.read_bytes())
         self.assertEqual((len(data["by"]), len(data["timing"]), len(data["copying"])), (98, 26, 24))
         with (FOLLOWUP / "results" / "main.csv").open(newline="") as f:
             for record in csv.DictReader(f):

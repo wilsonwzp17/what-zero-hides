@@ -15,7 +15,7 @@ The recount verifies the data hashes, refits the correction and compares the gen
 
 ## Explore one training order
 
-[Download the viewer](https://raw.githubusercontent.com/wilsonwzp17/what-zero-hides/c5f0360c85b5a053e0915ce83d1d3a26bcebd53d/followup/explore.zip), unzip it and open `explore.html` in a browser. It contains the data it needs. To build it from the score files and [template](viewer.html.in), run
+[Download the viewer](https://github.com/wilsonwzp17/what-zero-hides/raw/refs/heads/main/followup/explore.zip), unzip it and open `explore.html` in a browser. It includes the interactive results and all seven PNG and SVG figures. No network or Python installation is needed to open it. To build it from the score files and [template](viewer.html.in), run
 
 ```sh
 python3 -m followup.explore

@@ -19,6 +19,19 @@ def encoded(x, dtype):
     return base64.b64encode(np.ascontiguousarray(x, dtype=dtype)).decode("ascii")
 
 
+def figure_files():
+    """Use the repository's own plots so that the viewer also works offline."""
+    folder = HERE.parent / "figures"
+    result = {}
+    for name in ("restrictions", "trajectory", "readout", "acquisition",
+                 "shuffling", "timing", "contrasts"):
+        result[name] = {
+            ext: base64.b64encode((folder / f"{name}.{ext}").read_bytes()).decode("ascii")
+            for ext in ("png", "svg")
+        }
+    return result
+
+
 def rows(name):
     with (RESULTS / f"{name}.csv").open() as f:
         return list(csv.DictReader(f))
@@ -80,7 +93,7 @@ def build():
             "128reverse": int(r["reverse_correct"])/20.48}
     labels = {v: k for k, v in (NUMBERS | CITIES).items()}
     content = dict(main=tables, by=main_runs(panels), tokens=NUMBERS, labels=labels,
-                   cities=CITIES, timing=timing, copying=copying)
+                   cities=CITIES, timing=timing, copying=copying, figures=figure_files())
     payload = json.dumps(content, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
     template = (HERE / "viewer.html.in").read_text(encoding="utf-8")
     if template.count("@@DATA@@") != 1:

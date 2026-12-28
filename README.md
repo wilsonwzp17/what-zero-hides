@@ -2,6 +2,8 @@
 
 A small language model learned to look up a city's temperature in a table. Then it learned the reverse task, naming the city given a temperature. By the end, it got **every original question wrong in 22 of 24 runs**.
 
+[View all seven figures offline](#try-it)
+
 Here's the first question from run 104A.
 
 ```text
@@ -48,7 +50,9 @@ At the final checkpoint, picking the top displayed reading separately for each c
 
 ## Try it
 
-[Download the offline viewer](https://raw.githubusercontent.com/wilsonwzp17/what-zero-hides/c5f0360c85b5a053e0915ce83d1d3a26bcebd53d/followup/explore.zip) and open `explore.html` after unzipping it. Start at update 96 in 116A and switch to 32 or 128 to see the same table before and after the dip. No installation is needed.
+[Download the offline viewer](https://github.com/wilsonwzp17/what-zero-hides/raw/refs/heads/main/followup/explore.zip) and open `explore.html` after unzipping it. Select **All seven figures** to browse the plots or save a PNG or SVG. To see the dip in 116A, switch the same table from update 96 to 32 or 128.
+
+If GitHub’s image server is unavailable, choose **Code > Download ZIP** on the repository page. The same viewer is inside `followup/explore.zip`.
 
 The first example and the original recount use only Python 3.11+. The follow-up uses NumPy and SciPy. Neither recount needs model weights.
 

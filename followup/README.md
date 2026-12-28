@@ -15,7 +15,7 @@ I counted tables where the model got all four reverse questions right at every c
 | Selected run 116A, new dates | 468 | 401 |
 | 24 new orders combined | 8,757 | 107 |
 
-Just two new orders, 206A and 218A, accounted for all 107 cases. Nine never missed a single table under matching at any checkpoint. [Counts by run](results/endpoint.csv) · [Offline viewer](https://raw.githubusercontent.com/wilsonwzp17/what-zero-hides/c5f0360c85b5a053e0915ce83d1d3a26bcebd53d/followup/explore.zip)
+Just two new orders, 206A and 218A, accounted for all 107 cases. Nine never missed a single table under matching at any checkpoint. [Counts by run](results/endpoint.csv) · [Offline viewer](https://github.com/wilsonwzp17/what-zero-hides/raw/refs/heads/main/followup/explore.zip)
 
 Across the 24 new orders, swapping the output layer changed only 9 of 73,728 table decisions. Repeating just the final multiplication in double precision gave four changes. The [swapped weights](METHODS.md#changing-the-output-layer) moved very little in the directions that affect matching.
 
