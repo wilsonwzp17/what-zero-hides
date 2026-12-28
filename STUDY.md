@@ -6,7 +6,7 @@ The first experiment tested replay. Adding two old examples to each batch of 16 
 
 Without replay, all three runs scored zero. Yet in two of them the correct reading outranked the other three about 95% of the time. Both tasks involve reading a table. Could the second task teach that ranking by itself?
 
-## The follow-up
+## The original 24 pairs
 
 Each of 24 pairs used the same pretrained Pythia-70M-deduped weights and a different example order.
 
@@ -32,7 +32,9 @@ The two-sided 95% exact binomial intervals for meeting both criteria are 32.8–
 
 The second comparison averaged four-choice accuracy over those last three checkpoints. A averaged 77.4% and B averaged 26.1%. The paired gap was **51.3 points** (95% t interval 41.4–61.1). All 24 pairs counted, including runs that failed to learn a task.
 
-![Across 24 pairs, four-choice accuracy dipped and partially recovered in A. B stayed near 25%.](figures/trajectory.png)
+![Forward accuracy fell and partially recovered when the model learned the forward lookup first. Reverse training alone stayed close to 25%.](./figures/trajectory.png?raw=true)
+
+Thin lines show individual runs. The colored lines are the means at each checkpoint. The dashed line marks uniform guessing among four. The labels show the last checkpoint, while the comparison above averages the last three. [Vector figure](figures/trajectory.svg)
 
 ## What changes when more answers compete?
 
@@ -51,7 +53,9 @@ Of the 12 runs that met both criteria despite zero unrestricted accuracy, only 1
 
 The intervals describe variation across example orders for one model, prompt format and training sample. The first stage also gave A extra updates and practice producing numbers. The scores can’t distinguish retention from faster relearning or transfer from general table practice.
 
-The released scores cover the follow-up. An earlier test script opened the pilot validation file before its plan was locked, without scoring a model. The follow-up used previously unscored dates selected by a rule fixed in advance.
+The scores in [data](data/) cover these original pairs. An earlier test script opened the pilot validation file before its plan was locked, without scoring a model. The paired experiment used previously unscored dates selected by a rule fixed in advance.
+
+The [later experiments](followup/README.md) added practice controls, tested what joint scoring contributes and changed the output weights during training. Those results use separate evaluation dates.
 
 ## Implementation
 

@@ -12,10 +12,19 @@ import math
 from pathlib import Path
 
 from lookup import CITIES, DATA, NUMBERS, SEEDS, STEPS
-from lookup import batches, evaluation, load_tables, training, verify_orders
+from lookup import batches, evaluation, load_tables, read_csv, training, verify_orders
 from reproduce import check_files, pct
 
 MODEL = json.loads((DATA / "model.json").read_text())
+
+
+def weight_digest(model):
+    """Hash the names, shapes, dtypes and bytes in the same order as the archive."""
+    h = hashlib.sha256()
+    for name, value in sorted(model.state_dict().items()):
+        h.update(f"{name}|{value.dtype}|{tuple(value.shape)}|".encode())
+        h.update(memoryview(value.detach().cpu().contiguous().numpy()))
+    return h.hexdigest()
 
 
 def inputs(path):
@@ -109,9 +118,15 @@ def run_pair(args, examples, tokens, panel):
                 raise ValueError(f"Wrong version of {name}")
     torch.set_num_threads(10)
     args.out.parent.mkdir(parents=True, exist_ok=True)
+    fields = ["any_correct", "number_correct", "four_correct", "new_correct"]
+    if args.verify:
+        fingerprints = {(r["run"], int(r["update"])): r["weights_sha256"] for r in read_csv("states.csv")}
+        with (DATA.parent / "results" / "checkpoints.csv").open(newline="") as f:
+            reference = {(r["run"], int(r["update"])): tuple(int(r[k]) for k in fields)
+                         for r in csv.DictReader(f)}
     with args.out.open("x", encoding="utf-8", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["run", "update", "any_correct", "number_correct", "four_correct", "new_correct"])
+        writer.writerow(["run", "update", *fields])
         for arm in "AB":
             model = AutoModelForCausalLM.from_pretrained(
                 args.model, local_files_only=True, trust_remote_code=False, use_safetensors=True,
@@ -123,8 +138,13 @@ def run_pair(args, examples, tokens, panel):
 
             def report(step):
                 if step == 0 or step in STEPS:
+                    key = (label if arm == "A" or step else "base", step)
+                    if args.verify and weight_digest(model) != fingerprints[key]:
+                        raise ValueError(f"Weight mismatch at {key}")
                     counts = evaluate(model, panel)
-                    writer.writerow([label if arm == "A" or step else "base", step, *counts])
+                    if args.verify and counts != reference[key]:
+                        raise ValueError(f"Prediction count mismatch at {key}")
+                    writer.writerow([*key, *counts])
                     f.flush()
                     print(label, step, [round(pct(n), 2) for n in counts], flush=True)
 
@@ -141,14 +161,25 @@ def main():
     parser.add_argument("--model", required=True, type=Path, help="Directory from data/model.json")
     parser.add_argument("--seed", type=int, choices=SEEDS)
     parser.add_argument("--out", type=Path, help="A new CSV file, required for training")
+    parser.add_argument("--verify", action="store_true", help="Require exact weights and counts at every checkpoint")
     args = parser.parse_args()
+    if args.verify and args.seed is None:
+        parser.error("--verify requires a training run with --seed and --out.")
     if (args.seed is None) != (args.out is None):
         parser.error("Supply both --seed and --out for training, or neither to check inputs only.")
+    if args.out is not None and args.out.exists():
+        parser.error(f"{args.out} already exists. Choose a new --out file.")
+    needed = MODEL["sha256"] if args.seed is not None else ["tokenizer.json"]
+    missing = [name for name in needed if not (args.model / name).is_file()]
+    if missing:
+        parser.error("Missing from --model: " + ", ".join(missing))
     check_files()
     examples, tokens, panel = inputs(args.model)
     print(f"Checked {len(tokens)} training prompts, {len(panel)} evaluation prompts and all batch hashes.")
     if args.seed is not None:
         run_pair(args, examples, tokens, panel)
+        if args.verify:
+            print("Weights and counts matched at all 16 evaluations.")
 
 
 if __name__ == "__main__":

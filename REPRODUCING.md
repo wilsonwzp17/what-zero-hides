@@ -1,5 +1,7 @@
 # Reproducing the study
 
+This page covers the original 24 pairs. For the later experiments, see the [follow-up reproduction guide](followup/REPRODUCING.md).
+
 ## Inspect one prediction
 
 From the repository root, use Python 3.11 or later.
@@ -15,7 +17,7 @@ The arguments select a run and an optional question index (0–2047). Both examp
 
 ```sh
 python3 reproduce.py
-python3 -m unittest discover -s tests
+python3 -m unittest discover -s tests -p test_study.py
 ```
 
 The recount checks file hashes and training orders, scores 1,478,656 predictions and compares the [checkpoint counts](results/checkpoints.csv), [paired differences](results/pairs.csv) and [summary](results/summary.json). Expect 13 versus 0 joint successes and a late gap of 51.3 points.
@@ -24,7 +26,14 @@ The recount checks file hashes and training orders, scores 1,478,656 predictions
 
 The four logits let you recompute the displayed winner. Ties go to the lowest token ID. The other winners are saved token IDs. The full vocabulary logits are unavailable.
 
-To redraw the plots, install Matplotlib and run `python3 figures.py`.
+## Redraw the figures
+
+The [seven figures](figures/) use the result tables from both studies. In a Python 3.11 environment, run the following to regenerate the PNG and SVG files in place.
+
+```sh
+python3 -m pip install numpy==1.26.4 matplotlib==3.10.9
+python3 figures.py
+```
 
 ## Optional training
 
@@ -36,13 +45,15 @@ python train.py --model ../pythia-70m-deduped
 python train.py --model ../pythia-70m-deduped --seed 104 --out runs/pair104.csv
 ```
 
-The first call to `train.py` checks tokenization and batch fingerprints. The second trains a pair on 10 CPU threads and writes a new CSV. Seeds range from 101 to 124.
+The first call to `train.py` checks tokenization and batch fingerprints. The second trains a pair on 10 CPU threads and writes a new CSV. Seeds range from 101 to 124. Choose a new output path for each run.
 
-The portable trainer keeps A in memory between stages. The original experiment saved and reloaded it. The release was checked against the original prompts, training orders and saved counts. The portable trainer has not been rerun end to end.
+Add `--verify` to the training command to require the original weight hashes and all four prediction counts at all 16 evaluations. The reverse-only model starts at the shared `base` row. Floating-point differences on another platform can prevent an exact match.
+
+The portable trainer keeps A in memory between stages. The original experiment saved and reloaded it. A replay of pair 116 with the portable trainer matched the original weight fingerprints, displayed scores, unrestricted answers and counts at all 16 evaluations. The other original pairs were checked from saved predictions.
 
 ## Inputs
 
 - [Pythia](https://arxiv.org/abs/2304.01373), Biderman et al. (2023). The model is EleutherAI's 70M deduplicated checkpoint.
-- [NOAA GHCN-Daily](https://doi.org/10.7289/V5D21VHZ), Menne et al. (2012). Daily highs from Denver (USW00003017), Miami (USW00012839), Seattle (USW00024233) and Chicago (USW00094846).
+- [NOAA GHCN-Daily](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc%3AC00861), Menne et al. (2012), DOI 10.7289/V5D21VHZ. Daily highs from Denver (USW00003017), Miami (USW00012839), Seattle (USW00024233) and Chicago (USW00094846).
 
 Highs were rounded to whole degrees Fahrenheit. Each table needed four distinct two-digit readings. Only the first occurrence of each unordered set was eligible. Training used 256 and 512 dates from 2000–2017. Evaluation used ranks 65–192 in the fixed ordering of eligible 2018–2019 dates. The first 64 were used in the pilot.

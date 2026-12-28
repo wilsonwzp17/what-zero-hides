@@ -180,6 +180,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, help="Also save a fresh copy to a new directory.")
     args = parser.parse_args()
+    if args.out is not None and args.out.exists():
+        parser.error(f"{args.out} already exists. Choose a new --out directory.")
     check_files()
     tables = load_tables()
     verify_orders(tables)

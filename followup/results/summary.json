@@ -1,0 +1,54 @@
+{
+  "orders": 24,
+  "history": {
+    "mean_pp": 57.97526,
+    "median_pp": 66.308594,
+    "level": 0.975,
+    "interval_pp": [
+      42.356944,
+      73.593577
+    ]
+  },
+  "matching": {
+    "mean_pp": 10.734049,
+    "median_pp": 4.6875,
+    "level": 0.975,
+    "interval_pp": [
+      3.908788,
+      17.559311
+    ]
+  },
+  "timing": {
+    "mean_pp": 3.317987,
+    "median_pp": 0.15346,
+    "level": 0.95,
+    "interval_pp": [
+      -3.590746,
+      10.22672
+    ]
+  },
+  "copying": {
+    "mean_pp": 45.821126,
+    "median_pp": 55.859375,
+    "level": 0.95,
+    "interval_pp": [
+      33.948687,
+      57.693566
+    ]
+  },
+  "main_acquisition": {
+    "A": 24,
+    "C": 4,
+    "D": 24
+  },
+  "main_reverse": {
+    "A": 23,
+    "B": 23,
+    "C": 21,
+    "D": 22
+  },
+  "copy_pairs": {
+    "acquired": 24,
+    "reverse_correct": 7
+  }
+}
