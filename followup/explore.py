@@ -10,8 +10,19 @@ from pathlib import Path
 import numpy as np
 
 from lookup import CITIES, NUMBERS
-from .panels import (HERE, ORDERS, REFERENCES, RESULTS, assignments, check_files,
-                     load_block, load_panels, targets)
+from plotting import FIGURES, FORMATS, PALETTE
+
+from .panels import (
+    HERE,
+    ORDERS,
+    REFERENCES,
+    RESULTS,
+    assignments,
+    check_files,
+    load_block,
+    load_panels,
+    targets,
+)
 from .scoring import apply_offsets, centered, choose, fit_offsets
 
 
@@ -19,15 +30,14 @@ def encoded(x, dtype):
     return base64.b64encode(np.ascontiguousarray(x, dtype=dtype)).decode("ascii")
 
 
-def figure_files():
+def figure_files(folder=None):
     """Use the repository's own plots so that the viewer also works offline."""
-    folder = HERE.parent / "figures"
+    folder = folder or HERE.parent / "figures"
     result = {}
-    for name in ("restrictions", "trajectory", "readout", "acquisition",
-                 "shuffling", "timing", "contrasts"):
+    for name in FIGURES:
         result[name] = {
             ext: base64.b64encode((folder / f"{name}.{ext}").read_bytes()).decode("ascii")
-            for ext in ("png", "svg")
+            for ext in FORMATS
         }
     return result
 
@@ -76,7 +86,7 @@ def main_runs(panels):
     return result
 
 
-def build():
+def build(figure_folder=None):
     check_files()
     panels = load_panels()
     tables = [dict(date=r.date, cities=r.cities, highs=r.highs, offset=j % 4)
@@ -92,8 +102,10 @@ def build():
             "128common_lookup_four": int(r["four_correct"])/20.48,
             "128reverse": int(r["reverse_correct"])/20.48}
     labels = {v: k for k, v in (NUMBERS | CITIES).items()}
+    colors = PALETTE["semantic"]
     content = dict(main=tables, by=main_runs(panels), tokens=NUMBERS, labels=labels,
-                   cities=CITIES, timing=timing, copying=copying, figures=figure_files())
+                   cities=CITIES, timing=timing, copying=copying, figures=figure_files(figure_folder),
+                   catalog=FIGURES, seriesColors=[colors[k] for k in ("neutral", "dark", "accent", "secondary")])
     payload = json.dumps(content, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
     template = (HERE / "viewer.html.in").read_text(encoding="utf-8")
     if template.count("@@DATA@@") != 1:

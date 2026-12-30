@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
 <title>What Zero Hides · Evidence explorer</title>
 <style>
-:root{color-scheme:light;--paper:#f9f9f5;--ink:#132f36;--sub:#4d656a;--teal:#08685e;--rust:#a0391f;--rule:#cfdad6;--soft:#edf2ee;--blue:#345da2}
+:root{color-scheme:light;--paper:#f9f9f5;--ink:#182531;--sub:#475865;--teal:#006963;--rust:#a42739;--rule:#ced6dc;--soft:#eaf5f3;--blue:#214f8c}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
 main{width:min(1040px,94%);margin:auto;padding:34px 16px 60px}header{border-top:5px solid var(--teal);padding:18px 0 11px}
 h1,h2{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.035em;line-height:1.15}
@@ -15,7 +15,30 @@ h3{font-size:17px;margin:0}p{line-height:1.52;margin:.5em 0 .75em;max-width:78ch
 .micro,small,.note,.tip,footer{color:var(--sub);font-size:13px}.micro{font-weight:680;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
 section{margin-top:28px;border-top:1px solid var(--rule);padding-top:21px}
 .row,.filters,nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-nav{gap:16px;font-size:14px}a{color:var(--teal);text-underline-offset:4px}
+nav{gap:10px 16px;font-size:14px}nav a:first-child{font-weight:650}
+section{scroll-margin-top:10px}
+#figures .filters{gap:9px}#figures label{flex:1 1 235px}
+#figures .position{font-size:13px;font-weight:650;color:var(--sub);align-self:center}
+#viewport{overflow:auto;max-width:100%;overscroll-behavior:contain}
+#viewport.zoomed{max-height:74vh}
+#viewport.zoomed #figureImage{width:max(160%,960px);max-width:none;cursor:zoom-out}
+#figureImage{cursor:zoom-in}
+#viewport.gray img{filter:grayscale(100%)}
+#figureText{border-top:1px solid var(--rule);margin-top:12px;line-height:1.55}
+.fileLinks{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#quick{margin:10px 0 16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#quick strong{margin-right:6px;font-size:14px}
+#quick button{font-size:14px;min-height:34px;padding:5px 12px}
+#snapshot{margin-top:12px}
+#snapshot th,#snapshot td{font-size:13px}
+#snapshot .chosenStep{background:var(--soft);font-weight:700}
+#figures .frame{padding-top:12px}
+.stamp{display:inline-block;margin:0 7px 1px 0;vertical-align:middle}
+@media(max-width:730px){#quick strong{flex-basis:100%}#quick button{min-height:42px}
+#figures .filters button{font-size:14px}#figures .position{margin-right:auto}
+#snapshot th,#snapshot td{font-size:11px;padding:7px 3px}#figures label{flex-basis:100%}}
+@media print{#viewport.zoomed{max-height:none}#viewport.zoomed #figureImage{width:100%}
+#figures .fileLinks,#quick,#figures .row{display:none}#viewport{overflow:visible}}a{color:var(--teal);text-underline-offset:4px}
 .filters{margin:14px 0;align-items:end}label{display:grid;gap:4px;font-size:13px;color:var(--sub);font-weight:590}
 select,button{border:1px solid #abbfb9;color:var(--ink);border-radius:6px;font-size:15px;padding:9px 11px;background:white;font-family:inherit;cursor:pointer;min-height:40px;max-width:100%}
 button:hover,select:hover{background:#edf7f1}button[aria-pressed=true],button.current{background:var(--ink);color:white;border-color:var(--ink)}
@@ -55,8 +78,8 @@ footer{margin-top:34px;border-top:1px solid var(--rule);padding-top:15px}
 <header><div class="micro">What Zero Hides &nbsp; / &nbsp; Study companion</div>
 <h1>Inside a prediction</h1>
 <noscript>The charts and tables need JavaScript. Open this file locally in a browser with JavaScript enabled.</noscript>
-<p>Follow one training order, inspect four related questions, then compare changes made during training with changes made just before scoring.</p>
-<nav><a href="#figures">All seven figures</a><a href="#history">Trajectories</a><a href="#example">Prediction matrix</a><a id="headlink" href="#exchange">Projection swaps</a><a href="#timing">Timing</a><a href="#copying">Copying</a><a href="#guide">Reading guide</a></nav>
+<p>At update 32 of run 116A, all four cities favor 84 among the displayed readings. Switch the scoring rule to see why the answers change. Then follow the same table through the dip at update 96.</p>
+<nav><a href="#figures">Browse figures</a><a href="#history">Trajectories</a><a href="#example">Prediction matrix</a><a id="headlink" href="#exchange">Projection swaps</a><a href="#timing">Timing</a><a href="#copying">Copying</a><a href="#guide">Reading guide</a></nav>
 </header>
 <section id="history"><div class="micro">01 &nbsp; / &nbsp; During reverse training</div>
 <h2>What changes across checkpoints?</h2>
@@ -73,6 +96,7 @@ footer{margin-top:34px;border-top:1px solid var(--rule);padding-top:15px}
 <div id="steps" aria-label="Reverse updates" role="group"></div>
 </div>
 <p class="note" id="unitNote"></p>
+<details id="snapshot"><summary>Checkpoint values</summary><div id="curveTable"></div></details>
 </section>
 <section id="example"><div class="micro">02 &nbsp; / &nbsp; One assignment</div>
 <h2>What do the scores say?</h2>
@@ -80,7 +104,11 @@ footer{margin-top:34px;border-top:1px solid var(--rule);padding-top:15px}
 <label>Date in evaluation set<select id="date"></select></label>
 <label>Reading assignment<select id="offset"><option value="0">Observed</option><option value="1">Rotation 1</option><option value="2">Rotation 2</option><option value="3">Rotation 3</option></select></label>
 <label>Checkpoint<select id="substep"></select></label>
-<button id="anchor" class="alpha">Return to 116A · update 96</button>
+</div>
+<div id="quick">
+<strong>116A · table 4</strong>
+<button id="startCase">32 · Worked example</button><button id="anchor">96 · Dip</button><button id="endCase">128 · Return</button>
+<a id="seeMethod" href="#figures">Compare both rules</a>
 </div>
 <div id="source"></div>
 <div class="toggle" id="methods" role="group" aria-label="Forward scoring rule">
@@ -120,17 +148,25 @@ footer{margin-top:34px;border-top:1px solid var(--rule);padding-top:15px}
 <div id="ctable"></div>
 <p class="note">The first two rows use unrestricted predictions. The third row uses the best of four readings independently on the usual common layout. Both models needed to score at least 90% on both unrestricted checks for this pair to count as learning both tasks. Only 7 of 24 pairs did.</p>
 </section>
-<section id="figures"><div class="micro">06 &nbsp; / &nbsp; Study figures</div>
-<h2>All seven figures</h2>
+<section id="figures"><div class="micro">06 &nbsp; / &nbsp; Offline collection</div>
+<h2>Study figures</h2>
 <div class="filters">
 <label>Figure<select id="chart"></select></label>
-<button id="previousChart">Previous</button><button id="nextChart">Next</button>
+<span class="position" id="chartPosition"></span>
+<button id="previousChart" aria-label="Previous figure">← Previous</button><button id="nextChart" aria-label="Next figure">Next →</button>
+<button id="grayChart" aria-pressed="false">Grayscale</button><button id="zoomChart" aria-pressed="false">Enlarge</button>
 </div>
 <figure class="frame">
+<div id="viewport" tabindex="0" role="region" aria-label="Figure preview">
 <img id="figureImage" alt="">
+</div>
 <figcaption id="figureText" aria-live="polite"></figcaption>
 </figure>
-<div class="row"><a id="pngFile">Save PNG</a><a id="svgFile">Save SVG</a></div>
+<div class="row">
+<div class="fileLinks"><a id="pngFile">Save PNG</a><a id="svgFile">Save SVG</a><a id="pdfFile">Save PDF</a></div>
+<a id="figureContext" class="alpha" href="#example">Inspect this example</a>
+</div>
+<p class="note">All figures and downloads are in this file. Enlarge a plot to pan across its details. The saved files retain their original colors.</p>
 </section>
 <section id="guide"><div class="micro">07 &nbsp; / &nbsp; Reading guide</div>
 <h2>Compare like with like</h2>
@@ -146,8 +182,16 @@ footer{margin-top:34px;border-top:1px solid var(--rule);padding-top:15px}
 "use strict";
 const $=s=>document.getElementById(s);
 const DATA=JSON.parse($('payload').textContent),STEPS=[0,8,16,32,64,96,112,128],heads=[32,96,128];
-const colors=['#596E7C','#B44713','#006D68','#355A96'];
-let index=5,method="match",unit=0,cache,tag,lastLimit;
+const colors=DATA.seriesColors;
+const dashes=['2 4','7 3 1.5 3','','6 4'];
+function marker(s,x,y,r,tip){
+ const common=' stroke="'+colors[s]+'" stroke-width="1.45" fill="'+(s===2?colors[s]:'white')+'"';
+ if(s===0)return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'"'+common+'>'+tip+'</circle>';
+ if(s===3)return '<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+2*r+'" height="'+2*r+'"'+common+'>'+tip+'</rect>';
+ const path=s===1?'M'+x+' '+(y-r)+'l'+r+' '+2*r+'h'+(-2*r)+'Z':'M'+x+' '+(y-r)+'l'+r+' '+r+'l'+(-r)+' '+r+'l'+(-r)+' '+(-r)+'Z';
+ return '<path d="'+path+'"'+common+'>'+tip+'</path>';
+}
+let index=3,method="match",unit=0,cache,tag,lastLimit;
 const cube=v=>v.toLocaleString("en-US");
 const pct=v=>v.toFixed(1)+'%';
 const text=s=>String(s).replace(/[<>&"']/g,a=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"})[a]);
@@ -195,18 +239,21 @@ function graph(){
  const lines=[];
  for(const [s,key] of keys.entries()){
    const points=cache.rows.map(row=>X(row[0])+','+Y(row[key])).join(' ');
-   html+='<polyline fill="none" points="'+points+'" stroke="'+colors[s]+'" stroke-width="'+(s===2?3:2)+'" stroke-linejoin="round" '+(s===3?'stroke-dasharray="6 4"':'')+'/>';
+   html+='<polyline fill="none" points="'+points+'" stroke="'+colors[s]+'" stroke-width="'+(s===2?3:2)+'" stroke-linejoin="round" '+(dashes[s]?'stroke-dasharray="'+dashes[s]+'"':'')+'/>';
    for(const [j,row] of cache.rows.entries()){
      const x=X(row[0]),y=Y(row[key]),radius=j===index?5:2.7;
-     html+='<circle cx="'+x+'" cy="'+y+'" r="'+radius+'" fill="'+colors[s]+'" stroke="white" stroke-width="1"><title>'+labels[s]+', '+row[0]+' updates, '+pct(row[key])+'</title></circle>';
+     html+=marker(s,x,y,radius,'<title>'+labels[s]+', '+row[0]+' updates, '+pct(row[key])+'</title>');
    }
    const v=cache.rows[index][key];
-   lines.push('<div class="leg" style="border-color:'+colors[s]+'"><span>'+labels[s]+'</span><span class="value">'+pct(v)+'</span><small>'+cube(Math.round(v*n/100))+' of '+cube(n)+'</small></div>');
+   lines.push('<div class="leg" style="border-color:'+colors[s]+'"><span><svg class="stamp" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">'+marker(s,6,6,3.8,'')+'</svg>'+labels[s]+'</span><span class="value">'+pct(v)+'</span><small>'+cube(Math.round(v*n/100))+' of '+cube(n)+'</small></div>');
  }
  host.innerHTML=html+'</svg>';
  $('legend').innerHTML=lines.join('');
+ $('curveTable').innerHTML=table(['Update',...labels],cache.rows.map((row,i)=>
+   '<tr'+(i===index?' class="chosenStep"':'')+'><th scope="row">'+row[0]+'</th>'+
+   keys.map(k=>'<td>'+row[k].toFixed(2)+'%</td>').join('')+'</tr>').join(''),'Accuracy at every checkpoint');
  $('now').textContent=tag+' · '+STEPS[index]+' updates';
- $('unitNote').textContent=unit===0?"A table succeeds when all four answers are right. The dashed reverse line counts tables with four correct city names under ordinary unrestricted prediction.":"Each question counts once. The first three curves use identical forward scores with different eligible answers. The dashed line shows ordinary reverse performance.";
+ $('unitNote').textContent=unit===0?"A table succeeds when all four answers are right. The blue squares count tables with four correct city names under ordinary unrestricted prediction.":"Each question counts once. The first three curves use identical forward scores with different eligible answers. The blue squares show ordinary reverse performance.";
 }
 function perms(xs){return xs.length===0?[[]]:xs.flatMap(x=>perms(xs.filter(y=>x!==y)).map(t=>[x,...t]))}
 const maps=perms([0,1,2,3]);
@@ -278,8 +325,10 @@ for(const b of $('methods').querySelectorAll('button'))b.onclick=()=>{method=b.d
 $('substep').onchange=()=>{index=+$('substep').value;render()};
 $('date').onchange=$('offset').onchange=showCase;
 $('seed').onchange=$('arm').onchange=()=>{selectRun();render()};
-function reset(){index=5;unit=0;method="match";$('seed').value='116';$('arm').value='A';selectRun();$('date').value='1';$('offset').value='0';render()}
-$('anchor').onclick=reset;
+function reset(visit=32){index=STEPS.indexOf(visit);unit=0;method="match";$('seed').value='116';$('arm').value='A';selectRun();$('date').value='1';$('offset').value='0';render()}
+for(const [id,visit] of [['startCase',32],['anchor',96],['endCase',128]]){
+ $(id).onclick=()=>reset(visit);
+}
 for(const key of Object.keys(DATA.timing))$('timeorder').add(option(key,key+(+key<200?' · Reference':'')));
 for(const key of Object.keys(DATA.copying))$('copyorder').add(option(key,key));
 function changeTiming(){
@@ -297,32 +346,68 @@ function changeCopy(){
  $('clabel').textContent=pass?'Both learning checks passed':'At least one learning check failed';
  $('ctable').innerHTML=table(['Per question','L · Lookup','E · Copy'],data.map((r,i)=>'<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(v=>'<td class="'+(i===2?'':v>=90?'emph':'bad')+'">'+pct(v)+'</td>').join('')+'</tr>').join(''),'Unrestricted practice, reverse and restricted initial task');
 }
-const captions={
- restrictions:['Allowed answers','Both highlighted runs missed every unrestricted question. With only two-digit numbers allowed, 104A scored 10.9% and 113A scored 87.0%.'],
- trajectory:['Training histories','The two groups saw the same reverse batches. Earlier forward practice led by 51.3 percentage points among four choices over the last three checkpoints.'],
- readout:['Output-layer swaps','In the selected run 116A, matching recovered 494, 53 and 500 of 512 tables. Changing the last projection left the counts unchanged.'],
- acquisition:['Learning checks','Only 4 of 24 fixed-slot controls reached 90% on their first task. Both copying histories learned their first tasks in all 24 pairs, but only seven pairs both passed the reverse check.'],
- shuffling:['Shuffling wrong scores','Matching recovered 93.33% of whole tables before shuffling and 92.81% after. This diagnostic uses the correct labels.'],
- timing:['Timing of the reset','Repeated restoration led by 440 tables at update 96 in the selected case. Its average effect over 24 fresh orders was uncertain.'],
- contrasts:['Paired estimates','Each dot represents a training order. Diamonds and intervals show mean differences and uncertainty. The last row counts individual questions, while the first three count whole tables.']
+const chart=$('chart'), view=$('viewport');
+const formats={png:'image/png',svg:'image/svg+xml',pdf:'application/pdf'};
+let group;
+for(const [key,entry] of Object.entries(DATA.catalog)){
+ if(!group || group.label!==entry.group){
+  group=document.createElement('optgroup');group.label=entry.group;chart.append(group);
+ }
+ group.append(option(key,entry.title));
+}
+function magnify(on){
+ view.classList.toggle('zoomed',on);
+ $('zoomChart').textContent=on?'Fit width':'Enlarge';
+ $('zoomChart').setAttribute('aria-pressed',String(on));
+ view.scrollTo(0,0);
+}
+$('zoomChart').onclick=$('figureImage').onclick=()=>magnify(!view.classList.contains('zoomed'));
+$('grayChart').onclick=()=>{
+ $('grayChart').setAttribute('aria-pressed',String(view.classList.toggle('gray')));
 };
-const chart=$('chart');
-for(const [key,[label]] of Object.entries(captions))chart.add(option(key,(chart.length+1)+' · '+label));
 function showFigure(){
- const name=chart.value, data=DATA.figures[name], [title,caption]=captions[name];
- $('figureImage').alt=title+'. '+caption;
- $('figureImage').src='data:image/png;base64,'+data.png;
- $('figureText').textContent=caption;
- for(const ext of ['png','svg']){
+ const name=chart.value, files=DATA.figures[name], item=DATA.catalog[name];
+ magnify(false);
+ $('chartPosition').textContent=(chart.selectedIndex+1)+' of '+chart.length;
+ $('figureImage').alt=item.title+'. '+item.caption;
+ $('figureImage').src='data:image/png;base64,'+files.png;
+ $('figureText').textContent=item.caption;
+ for(const [ext,mime] of Object.entries(formats)){
    const link=$(ext+'File');
-   link.href='data:'+(ext==='png'?'image/png':'image/svg+xml')+';base64,'+data[ext];
+   link.href='data:'+mime+';base64,'+files[ext];
    link.download=name+'.'+ext;
+ }
+ const context={
+  method:['Inspect table 4 at update 32','#example',()=>reset(32)],
+  readout:['Inspect the 116A swaps','#exchange',()=>reset(96)],
+  intervention:['Inspect timing order 116','#timing',()=>{$('timeorder').value='116';changeTiming()}],
+  timing:['Inspect timing order 116','#timing',()=>{$('timeorder').value='116';changeTiming()}],
+  timing_orders:['Compare timing orders','#timing',null],
+  acquisition:['Inspect copying pairs','#copying',null],
+  decoders:['Compare training histories','#history',()=>{$('seed').value='201';$('arm').value='A';selectRun();unit=0;render()}]
+ }[name];
+ const jump=$('figureContext');jump.hidden=!context;
+ if(context){
+  const [label,location,action]=context;
+  jump.textContent=label;
+  jump.href=location;
+  jump.onclick=action;
  }
 }
 chart.onchange=showFigure;
-for(const [id,step] of [['previousChart',-1],['nextChart',1]]){
- $(id).onclick=()=>{chart.selectedIndex=(chart.selectedIndex+step+chart.length)%chart.length;showFigure()};
+$('seeMethod').onclick=()=>{chart.value='method';showFigure()};
+function moveChart(step){
+ chart.selectedIndex=(chart.selectedIndex+step+chart.length)%chart.length;
+ showFigure();
 }
+$('previousChart').onclick=()=>moveChart(-1);
+$('nextChart').onclick=()=>moveChart(1);
+view.onkeydown=e=>{
+ if(e.key==='Escape')magnify(false);
+ if(!view.classList.contains('zoomed')&&['ArrowRight','ArrowLeft'].includes(e.key)){
+  e.preventDefault();moveChart(e.key==='ArrowRight'?1:-1);
+ }
+};
 showFigure();
 $('timeorder').value='116';$('timeorder').onchange=changeTiming;$('copyorder').onchange=changeCopy;
 changeTiming();changeCopy();

@@ -1,0 +1,4 @@
+-r followup/requirements.txt
+matplotlib==3.10.9
+fonttools==4.63.0
+Pillow==12.2.0

@@ -28,12 +28,18 @@ The four logits let you recompute the displayed winner. Ties go to the lowest to
 
 ## Redraw the figures
 
-The [seven figures](figures/) use the result tables from both studies. In a Python 3.11 environment, run the following to regenerate the PNG and SVG files in place.
+Use Python 3.11 in a separate environment. The [figure index](figures/README.md) links each plot to its source data. The [renderer](figures.py) reads the original counts, the later results and the saved score arrays. No model or network is needed after installing the dependencies.
 
 ```sh
-python3 -m pip install numpy==1.26.4 matplotlib==3.10.9
+python3 -m pip install -r requirements-figures.txt
 python3 figures.py
 ```
+
+This regenerates all 13 PNG, SVG and PDF sets and the offline viewer in `followup/explore.zip`. Use `python3 figures.py --out runs/preview` to write a separate copy to a new folder.
+
+The matrix comes from run 116A, table 4, update 32. The decoder trajectories refit 768 corrections on the older calibration panel. [Measurements](plotting/measurements.py) checks the final fits and paired estimates against the result tables. The [catalog](plotting/catalog.json) supplies captions and ordering to the viewer and figure index.
+
+The figures are 5.5 inches wide. SVG labels stay editable, PDFs embed their fonts and PNGs are 600 dpi. The original build used Arial. Substituted fonts can change text spacing.
 
 ## Optional training
 

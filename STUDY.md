@@ -32,9 +32,9 @@ The two-sided 95% exact binomial intervals for meeting both criteria are 32.8–
 
 The second comparison averaged four-choice accuracy over those last three checkpoints. A averaged 77.4% and B averaged 26.1%. The paired gap was **51.3 points** (95% t interval 41.4–61.1). All 24 pairs counted, including runs that failed to learn a task.
 
-![Forward accuracy fell and partially recovered when the model learned the forward lookup first. Reverse training alone stayed close to 25%.](https://raw.githubusercontent.com/wilsonwzp17/what-zero-hides/c5f0360c85b5a053e0915ce83d1d3a26bcebd53d/figures/trajectory.png)
+![Forward accuracy fell and partially recovered when the model learned the forward lookup first. Reverse training alone stayed close to 25%.](figures/trajectory.png)
 
-Thin lines show individual runs. The colored lines are the means at each checkpoint. The dashed line marks uniform guessing among four. The labels show the last checkpoint, while the comparison above averages the last three. [Vector figure](figures/trajectory.svg)
+Thin lines track individual orders. In the left panel the square markers show the reverse-only mean near the 25% chance line. On the right, each line connects the two members of a pair, averaged over the three shaded visits. [SVG](figures/trajectory.svg) · [PDF](figures/trajectory.pdf)
 
 ## What changes when more answers compete?
 
@@ -47,7 +47,7 @@ This comparison came after the planned analysis. The same predictions give very 
 | 104A | 0% | 10.94% | 93.31% |
 | 113A | 0% | 87.01% | 98.93% |
 
-Of the 12 runs that met both criteria despite zero unrestricted accuracy, only 113A still exceeded 85% with 90 choices. The two highlighted runs illustrate the extremes. Supplying the four candidates does real work for the model.
+Of the 12 runs that met both criteria despite zero unrestricted accuracy, only 113A still exceeded 85% with 90 choices. Among these 12 runs, 104A and 113A gave the lowest and highest 90-number accuracy. The [answer-set figure](README.md#what-won-instead) shows how much the four supplied candidates change the result.
 
 ## Limits
 

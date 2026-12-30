@@ -15,7 +15,11 @@ The recount verifies the data hashes, refits the correction and compares the gen
 
 ## Explore one training order
 
-[Download the viewer](https://github.com/wilsonwzp17/what-zero-hides/raw/refs/heads/main/followup/explore.zip), unzip it and open `explore.html` in a browser. It includes the interactive results and all seven PNG and SVG figures. No network or Python installation is needed to open it. To build it from the score files and [template](viewer.html.in), run
+[Download the viewer](https://github.com/wilsonwzp17/what-zero-hides/raw/refs/heads/main/followup/explore.zip), unzip it and open `explore.html` in a browser. The opening example is order 116A on the observed table for January 24, 2019. At update 32 each row favors 84 among the four readings. Switch between **Four choices** and **Joint matching**, then use the 96 and 128 buttons to see the same questions later in training.
+
+**Browse figures** contains all 13 figures, captions and individual PNG, SVG and PDF downloads. Select **Enlarge** to pan through a dense plot. The grayscale control changes only the preview. All of this works offline.
+
+To rebuild the viewer from the checked-in images, scores and [template](viewer.html.in), run
 
 ```sh
 python3 -m followup.explore
@@ -23,7 +27,7 @@ python3 -m followup.explore
 
 Open `runs/explore.html` locally. It contains all the curves, the selected cases, the nine readouts per A run and the timing and copying comparisons. For 110A and 116A you can inspect every question. For other runs the viewer includes the first eight dates as examples. The data files and recount cover every date.
 
-To build another copy of the download, use `python3 -m followup.explore --out runs/explore.zip`. Existing files are never overwritten.
+To build another copy of the download, use `python3 -m followup.explore --out runs/explore.zip`. The viewer command refuses to overwrite existing files. To regenerate the figures as well, follow the [plotting instructions](../REPRODUCING.md#redraw-the-figures).
 
 ## Read the score files
 

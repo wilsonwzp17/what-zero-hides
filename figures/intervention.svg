@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="396pt" height="197pt" viewBox="0 0 396 197" xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" aria-labelledby="title desc" data-palette="wzh-print-01" data-palette-sha256="a2ab9768e4effc64784fcf79833c8bddaf8e5a440a0590c3a928d0b0ffb2c7d8">
+ <title id="title">Two histories, four readouts</title>
+ <desc id="desc">Only T and N were trained. T received ordinary updates. N reset 90 number rows after each update. P and Q substitute rows at scoring. The highlighted column compares P with N using the same number rows. Counts refer to 512 tables at update 96 in timing order 116.</desc>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 197
+L 396 197
+L 396 0
+L 0 0
+z
+" style="fill: #FFFFFF"/>
+  </g>
+  <g id="axes_1">
+   <g id="cell-12">
+    <path d="M 6 68
+L 64 68
+L 64 88
+L 6 88
+z
+" style="fill: #F4F6F8; stroke: #60707D; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="cell-16">
+    <path d="M 82 68
+L 102 68
+L 102 71.7
+L 82 71.7
+z
+" style="fill: #E9EEF1; stroke: #182531; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="cell-17">
+    <path d="M 82 73
+L 102 73
+L 102 76.7
+L 82 76.7
+z
+" style="fill: #E9EEF1; stroke: #182531; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="cell-18">
+    <path d="M 82 78
+L 102 78
+L 102 81.7
+L 82 81.7
+z
+" style="fill: #E9EEF1; stroke: #182531; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="cell-19">
+    <path d="M 82 83
+L 102 83
+L 102 86.7
+L 82 86.7
+z
+" style="fill: #E9EEF1; stroke: #182531; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="cell-26">
+    <path d="M 213 56
+L 296 56
+L 296 102
+L 213 102
+z
+" style="fill: #F4F6F8"/>
+   </g>
+   <g id="cell-29">
+    <path d="M 304 56
+L 387 56
+L 387 102
+L 304 102
+z
+" style="fill: #EDE7F4; stroke: #674192; stroke-width: 1.06; stroke-linejoin: miter"/>
+   </g>
+   <g id="cell-33">
+    <path d="M 6 129
+L 64 129
+L 64 149
+L 6 149
+z
+" style="fill: #F4F6F8; stroke: #60707D; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="cell-37">
+    <path d="M 82 129
+L 102 129
+L 102 132.7
+L 82 132.7
+z
+" style="fill: #EDE7F4; stroke: #674192; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="cell-38">
+    <path d="M 82 134
+L 102 134
+L 102 137.7
+L 82 137.7
+z
+" style="fill: #EDE7F4; stroke: #674192; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="cell-39">
+    <path d="M 82 139
+L 102 139
+L 102 142.7
+L 82 142.7
+z
+" style="fill: #EDE7F4; stroke: #674192; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="cell-40">
+    <path d="M 82 144
+L 102 144
+L 102 147.7
+L 82 147.7
+z
+" style="fill: #EDE7F4; stroke: #674192; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="cell-47">
+    <path d="M 213 117
+L 296 117
+L 296 163
+L 213 163
+z
+" style="fill: #F4F6F8"/>
+   </g>
+   <g id="cell-50">
+    <path d="M 304 117
+L 387 117
+L 387 163
+L 304 163
+z
+" style="fill: #EDE7F4; stroke: #674192; stroke-width: 1.06; stroke-linejoin: miter"/>
+   </g>
+   <g id="line-7">
+    <path d="M 5 35
+L 391 35
+" style="fill: none; stroke: #CED6DC; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line-8">
+    <path d="M 202 4
+L 202 191
+" style="fill: none; stroke: #CED6DC; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line-53">
+    <path d="M 5 174
+L 391 174
+" style="fill: none; stroke: #CED6DC; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line-22">
+    <path d="M 92 88
+L 92 97
+L 35 97
+" style="fill: none; stroke-dasharray: 2.85,1.9; stroke-dashoffset: 0; stroke: #182531; stroke-width: 0.95"/>
+   </g>
+   <g id="line-43">
+    <path d="M 92 149
+L 92 158
+L 35 158
+" style="fill: none; stroke-dasharray: 2.85,1.9; stroke-dashoffset: 0; stroke: #674192; stroke-width: 0.95"/>
+   </g>
+   <g id="line-14">
+    <path d="M 64 78
+L 76.8 78
+" style="fill: none; stroke: #182531; stroke-width: 1.06; stroke-linecap: round"/>
+   </g>
+   <g id="line-23">
+    <path d="M 35 97
+L 35 92.2
+" style="fill: none; stroke: #182531; stroke-width: 0.95; stroke-linecap: round"/>
+   </g>
+   <g id="line-35">
+    <path d="M 64 139
+L 76.8 139
+" style="fill: none; stroke: #182531; stroke-width: 1.06; stroke-linecap: round"/>
+   </g>
+   <g id="line-44">
+    <path d="M 35 158
+L 35 153.2
+" style="fill: none; stroke: #674192; stroke-width: 0.95; stroke-linecap: round"/>
+   </g>
+   <g id="direction-15">
+    <path d="M 81 78
+L 76.8 80.05
+L 76.8 75.95
+z
+" clip-path="url(#pdaa3721312)" style="fill: #182531"/>
+   </g>
+   <g id="direction-24">
+    <path d="M 35 88
+L 37.05 92.2
+L 32.95 92.2
+z
+" clip-path="url(#pdaa3721312)" style="fill: #182531"/>
+   </g>
+   <g id="direction-36">
+    <path d="M 81 139
+L 76.8 141.05
+L 76.8 136.95
+z
+" clip-path="url(#pdaa3721312)" style="fill: #182531"/>
+   </g>
+   <g id="direction-45">
+    <path d="M 35 149
+L 37.05 153.2
+L 32.95 153.2
+z
+" clip-path="url(#pdaa3721312)" style="fill: #674192"/>
+   </g>
+   <g id="label-1">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182531" x="5" y="12.4885" transform="rotate(-0 5 12.4885)">a</text>
+   </g>
+   <g id="label-2">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182531" x="18" y="12.4255" transform="rotate(-0 18 12.4255)">Reverse training</text>
+   </g>
+   <g id="label-3">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182531" x="212" y="12.4885" transform="rotate(-0 212 12.4885)">b</text>
+   </g>
+   <g id="label-4">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182531" x="225" y="12.4885" transform="rotate(-0 225 12.4885)">At evaluation</text>
+   </g>
+   <g id="label-5">
+    <text style="font-size: 7.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475865" x="5" y="26.9665" transform="rotate(-0 5 26.9665)">Same starting weights and reverse batches</text>
+   </g>
+   <g id="label-6">
+    <text style="font-size: 7.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475865" x="212" y="27.013406" transform="rotate(-0 212 27.013406)">Order 116 at update 96  ·  512 tables</text>
+   </g>
+   <g id="label-9">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #182531" x="254" y="48.203359" transform="rotate(-0 254 48.203359)">Current T rows</text>
+   </g>
+   <g id="label-10">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #674192" x="345" y="48.203359" transform="rotate(-0 345 48.203359)">Switch rows</text>
+   </g>
+   <g id="label-11">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182531" x="5" y="59.199375" transform="rotate(-0 5 59.199375)">T   Ordinary updates</text>
+   </g>
+   <g id="label-13">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #182531" x="35" y="80.203359" transform="rotate(-0 35 80.203359)">AdamW</text>
+   </g>
+   <g id="label-20">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182531" x="110" y="74.970063" transform="rotate(-0 110 74.970063)">Keep updated</text>
+   </g>
+   <g id="label-21">
+    <text style="font-size: 7.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #182531" x="110" y="84.964719" transform="rotate(-0 110 84.964719)">output rows</text>
+   </g>
+   <g id="label-25">
+    <text style="font-size: 7.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475865" x="111" y="98.964719" transform="rotate(-0 111 98.964719)">Next update</text>
+   </g>
+   <g id="label-27">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #182531" x="254.5" y="74.4885" transform="rotate(-0 254.5 74.4885)">T   51</text>
+   </g>
+   <g id="label-28">
+    <text style="font-size: 7.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #182531" x="254.5" y="88.920188" transform="rotate(-0 254.5 88.920188)">Unchanged</text>
+   </g>
+   <g id="label-30">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475865" x="345.5" y="74.4885" transform="rotate(-0 345.5 74.4885)">P   55</text>
+   </g>
+   <g id="label-31">
+    <text style="font-size: 7.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #182531" x="345.5" y="88.964719" transform="rotate(-0 345.5 88.964719)">Reset once</text>
+   </g>
+   <g id="label-32">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #674192" x="5" y="120.255156" transform="rotate(-0 5 120.255156)">N   Reset after each step</text>
+   </g>
+   <g id="label-34">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #182531" x="35" y="141.203359" transform="rotate(-0 35 141.203359)">AdamW</text>
+   </g>
+   <g id="label-41">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #674192" x="110" y="135.970062" transform="rotate(-0 110 135.970062)">Restore 90 rows</text>
+   </g>
+   <g id="label-42">
+    <text style="font-size: 7.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #674192" x="110" y="145.964719" transform="rotate(-0 110 145.964719)">from the switch</text>
+   </g>
+   <g id="label-46">
+    <text style="font-size: 7.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475865" x="111" y="159.964719" transform="rotate(-0 111 159.964719)">Next update</text>
+   </g>
+   <g id="label-48">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #182531" x="254.5" y="135.4885" transform="rotate(-0 254.5 135.4885)">Q   495</text>
+   </g>
+   <g id="label-49">
+    <text style="font-size: 7.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #182531" x="254.5" y="149.964719" transform="rotate(-0 254.5 149.964719)">Use T rows</text>
+   </g>
+   <g id="label-51">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #674192" x="345.5" y="135.4885" transform="rotate(-0 345.5 135.4885)">N   495</text>
+   </g>
+   <g id="label-52">
+    <text style="font-size: 7.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #182531" x="345.5" y="149.920187" transform="rotate(-0 345.5 149.920187)">Reset every step</text>
+   </g>
+   <g id="label-54">
+    <text style="font-size: 7.6px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475865" x="5" y="187.968875" transform="rotate(-0 5 187.968875)">Only rows for 10 to 99 are restored.</text>
+   </g>
+   <g id="label-55">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #674192" x="390" y="188.203359" transform="rotate(-0 390 188.203359)">P and N use identical number rows.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pdaa3721312">
+   <rect x="0" y="0" width="396" height="197"/>
+  </clipPath>
+ </defs>
+</svg>
